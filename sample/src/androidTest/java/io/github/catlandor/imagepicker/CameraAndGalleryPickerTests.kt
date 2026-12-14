@@ -82,14 +82,22 @@ class CameraAndGalleryPickerTests {
 
         TestUtils.executeUiAutomatorActions(device, cameraButtons, threadTimeout)
 
-        device.wait(
-            Until.hasObject(By.displayId(R.id.state_rotate).clickable(true)),
-            threadTimeout
-        )
+        // The uCrop screen is built with Jetpack Compose, so it is driven via UI Automator
+        // using the content descriptions of its controls.
+        val rotateDescription = resources.getString(R.string.ucrop_rotate)
+        device.wait(Until.hasObject(By.desc(rotateDescription)), threadTimeout)
 
-        onView(withId(R.id.state_rotate)).perform(click())
-        onView(withId(R.id.wrapper_rotate_by_angle)).perform(click())
-        onView(withId(R.id.menu_crop)).perform(click())
+        // Open the "Rotate" tab
+        device.findObject(By.desc(rotateDescription)).click()
+        device.wait(Until.hasObject(By.text(rotateDescription)), threadTimeout)
+
+        // Rotate by 90 degrees: the right-most control described as "Rotate"
+        device
+            .findObjects(By.desc(rotateDescription))
+            .maxBy { it.visibleBounds.right }
+            .click()
+
+        clickUCropConfirmButton()
 
         onView(withId(R.id.fab_add_photo)).check(matches(isDisplayed()))
     }
@@ -101,14 +109,29 @@ class CameraAndGalleryPickerTests {
         // Following call opens the gallery, which is mocked (see 'mockMediaSelection')
         onView(withId(R.id.lytGalleryPick)).perform(click())
 
-        device.wait(
-            Until.hasObject(By.displayId(R.id.menu_crop).clickable(true)),
-            threadTimeout
-        )
-
-        onView(withId(R.id.menu_crop)).perform(click())
+        clickUCropConfirmButton()
 
         onView(withId(R.id.fab_add_photo)).check(matches(isDisplayed()))
+    }
+
+    /**
+     * Clicks the confirm (check mark) button in the toolbar of the uCrop screen.
+     * Its content description can equal the one of the "Crop" tab in the bottom bar,
+     * so the top-most match is the toolbar button.
+     */
+    private fun clickUCropConfirmButton() {
+        val confirmDescription = resources.getString(R.string.ucrop_menu_crop)
+        device.wait(Until.hasObject(By.desc(confirmDescription)), threadTimeout)
+
+        device
+            .findObjects(By.desc(confirmDescription))
+            .minBy { it.visibleBounds.top }
+            .click()
+
+        device.wait(
+            Until.hasObject(By.res(resources.getResourceName(R.id.fab_add_photo))),
+            threadTimeout
+        )
     }
 
     private fun mockMediaSelection(context: Context) {
