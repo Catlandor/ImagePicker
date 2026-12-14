@@ -5,11 +5,16 @@
     <color name="dialog_choose_text_color">#757575</color>
 
     <!--uCrop Activity-->
+    <!--uCrop-n-Edit 5 no longer reads these colors from resources. ImagePicker applies them to
+        the uCrop options, so they can still be overridden in the app's colors.xml.-->
+    <color name="ucrop_color_toolbar">#FFFFFF</color>
+    <color name="ucrop_color_statusbar">#F5F5F5</color>
+    <color name="ucrop_color_toolbar_widget">#000000</color>
+    <color name="ucrop_color_crop_background">#000000</color>
+    <color name="ucrop_color_wrapper_controls">#FFFFFF</color>
+    <color name="ucrop_color_widget_background">#FFFFFF</color>
+    <color name="ucrop_color_widget_active">#FF6300</color>
     <color name="ucrop_color_active_controls_color">@color/ucrop_color_widget_active</color>
     <color name="ucrop_color_inactive_controls_color">#787878</color>
-    <color name="ucrop_color_widget_rotate_mid_line">@color/ucrop_color_widget_active</color>
-    <color name="ucrop_color_active_aspect_ratio">@color/ucrop_color_widget_active</color>
-    <color name="ucrop_color_widget_text">@color/ucrop_color_widget_active</color>
-    <color name="ucrop_color_widget_background">#FFFFFF</color>
 
 </resources>
