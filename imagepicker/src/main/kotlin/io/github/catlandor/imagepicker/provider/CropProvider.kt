@@ -14,6 +14,7 @@ import io.github.catlandor.imagepicker.R
 import io.github.catlandor.imagepicker.util.FileUriUtils
 import io.github.catlandor.imagepicker.util.FileUtil.getCompressFormat
 import io.github.catlandor.imagepicker.util.ImageUtil
+import io.github.catlandor.imagepicker.util.UCropColorUtil
 import io.github.catlandor.imagepicker.wrapper.UCropOptionsWrapper
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -152,6 +153,7 @@ class CropProvider(activity: ImagePickerActivity, private val launcher: (Intent)
 
             val options = uCropOptions?.options ?: UCrop.Options()
             options.setCompressionFormat(getCompressFormat(extension))
+            UCropColorUtil.applyColorResources(this, options)
             val uCrop =
                 UCrop
                     .of(Uri.fromFile(selectedImgFile), Uri.fromFile(croppedImgFile))

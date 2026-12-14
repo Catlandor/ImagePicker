@@ -33,10 +33,6 @@
             android:name="io.github.catlandor.imagepicker.ImagePickerActivity"
             android:theme="@style/Theme.Transparent.ImagePicker" />
 
-        <activity
-            android:name="com.yalantis.ucrop.UCropActivity"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-
         <provider
             android:name="io.github.catlandor.imagepicker.ImagePickerFileProvider"
             android:authorities="${applicationId}.imagepicker.provider"
