@@ -5,6 +5,43 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+<a id="4.0.0"></a>
+# [4.0.0](https://github.com/Catlandor/ImagePicker/releases/tag/4.0.0) - 2026-12-20
+
+## What's Changed
+## ⚠️ Breaking Changes
+uCrop-n-Edit was updated to v5, which rebuilt the crop screen with Jetpack Compose and looks different.
+
+* Remove any `UCropActivity` declaration from your app's manifest, since the library declares it now.
+* Colors can still be customized via `colors.xml` (see [README](https://github.com/Catlandor/ImagePicker#readme)) or via `withUCropOptions`, but:
+  * uCrop's old base colors (e.g. `ucrop_color_white`, `ucrop_color_ebony_clay`) no longer exist, so references to them fail to build.
+  * `ucrop_color_progress_wheel_line`, the aspect-ratio colors, the rotate-line colors and `ucrop_color_widget_text` have no effect anymore.
+* If you use uCrop classes directly, check the [uCrop-n-Edit v5 changes](https://github.com/jens-muenker/uCrop-n-Edit/releases).
+### 🧩 Dependencies
+* Update Gradle to v9.7.1 by [@renovate](https://github.com/renovate)[bot] in [#129](https://github.com/Catlandor/ImagePicker/pull/129)
+* Update dependency com.android.tools.build:gradle to v9.3.2 by [@renovate](https://github.com/renovate)[bot] in [#130](https://github.com/Catlandor/ImagePicker/pull/130)
+* Update actions/setup-java action to v6 by [@renovate](https://github.com/renovate)[bot] in [#131](https://github.com/Catlandor/ImagePicker/pull/131)
+* Update dependency com.android.tools.build:gradle to v9.4.0 by [@renovate](https://github.com/renovate)[bot] in [#132](https://github.com/Catlandor/ImagePicker/pull/132)
+* Update dependency com.android.tools.build:gradle to v9.4.1 by [@renovate](https://github.com/renovate)[bot] in [#133](https://github.com/Catlandor/ImagePicker/pull/133)
+* Update dependency java-jdk to v25 by [@renovate](https://github.com/renovate)[bot] in [#134](https://github.com/Catlandor/ImagePicker/pull/134)
+* Update non-major packages by [@renovate](https://github.com/renovate)[bot] in [#135](https://github.com/Catlandor/ImagePicker/pull/135)
+* Update Gradle to v9.8.1 by [@renovate](https://github.com/renovate)[bot] in [#136](https://github.com/Catlandor/ImagePicker/pull/136)
+* Update Gradle to v9.8.2 by [@renovate](https://github.com/renovate)[bot] in [#137](https://github.com/Catlandor/ImagePicker/pull/137)
+* Update dependency com.android.tools.build:gradle to v9.5.0 by [@renovate](https://github.com/renovate)[bot] in [#138](https://github.com/Catlandor/ImagePicker/pull/138)
+* Update non-major packages by [@renovate](https://github.com/renovate)[bot] in [#139](https://github.com/Catlandor/ImagePicker/pull/139)
+* Update Gradle to v9.9.1 by [@renovate](https://github.com/renovate)[bot] in [#140](https://github.com/Catlandor/ImagePicker/pull/140)
+* Update non-major packages by [@renovate](https://github.com/renovate)[bot] in [#141](https://github.com/Catlandor/ImagePicker/pull/141)
+* Update Gradle to v9.9.3 by [@renovate](https://github.com/renovate)[bot] in [#142](https://github.com/Catlandor/ImagePicker/pull/142)
+* Update dependency org.jetbrains.kotlin:kotlin-gradle-plugin to v2.5.0 by [@renovate](https://github.com/renovate)[bot] in [#143](https://github.com/Catlandor/ImagePicker/pull/143)
+* Update Gradle to v9.9.4 by [@renovate](https://github.com/renovate)[bot] in [#144](https://github.com/Catlandor/ImagePicker/pull/144)
+* Update dependency com.github.jens-muenker:uCrop-n-Edit to v5 by [@renovate](https://github.com/renovate)[bot] in [#145](https://github.com/Catlandor/ImagePicker/pull/145)
+
+
+**Full Changelog**: https://github.com/Catlandor/ImagePicker/compare/3.0.1...4.0.0
+
+[Changes][4.0.0]
+
+
 <a id="3.0.1"></a>
 # [3.0.1](https://github.com/Catlandor/ImagePicker/releases/tag/3.0.1) - 2026-08-17
 
@@ -228,6 +265,7 @@ or:
 [Changes][2.3.23]
 
 
+[4.0.0]: https://github.com/Catlandor/ImagePicker/compare/3.0.1...4.0.0
 [3.0.1]: https://github.com/Catlandor/ImagePicker/compare/3.0.0...3.0.1
 [3.0.0]: https://github.com/Catlandor/ImagePicker/compare/2.5.1...3.0.0
 [2.5.1]: https://github.com/Catlandor/ImagePicker/compare/2.5.0...2.5.1
