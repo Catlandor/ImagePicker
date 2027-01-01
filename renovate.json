@@ -3,9 +3,9 @@
   "extends": [
     "config:recommended",
     "group:all",
-    ":disableDependencyDashboard",
-    "schedule:earlyMondays"
+    ":disableDependencyDashboard"
   ],
+  "schedule": ["* * * * 1"],
   "rebaseWhen": "behind-base-branch",
   "labels": ["dependencies"],
   "packageRules": [
